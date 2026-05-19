@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Done & Energy Conservation - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #6366f1;
+            background: #e0e7ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-indigo-950 text-white py-12 px-6 shadow-lg border-b border-indigo-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-indigo-400">
+                Work Done & Energy Conservation
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Conservation of Energy</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Energy Transfers & Stores</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">W = F · s · cos θ</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Graphical Work Integration</span>
+            </div>
+            <div class="bg-indigo-950/55 p-6 rounded-xl border border-indigo-800/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">IB/AQA/OCR/EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Discuss the law of conservation of energy and explain natural energy transfers.</li>
+                    <li>Quantitatively describe and calculate work done by both constant and variable forces.</li>
+                    <li>Determine work done from the area under a force-displacement graph.</li>
+                    <li>Apply work-energy mechanics to make physical predictions about kinetic energy, velocity, and momentum.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "The theory of conservation of energy helps us explain natural phenomena and quantitatively calculate and make predictions to inform situations. The theory also helps us understand why mass and energy are interchangeable as predicted by Einstein in his famous mass-energy equation: <i>ΔE = Δm c<sup>2</sup></i>."
+            </p>
+        </section>
+
+        <!-- Section 1: Conservation of Energy -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">1. The Law of Conservation of Energy</h2>
+            <p>
+                The <strong>Law of Conservation of Energy</strong> states that energy cannot be created or destroyed. It can only be transformed from one store to another. The total energy of an isolated system always remains constant.
+            </p>
+
+            <h3 class="font-bold text-lg text-indigo-950">Energy Stores and Forms</h3>
+            <p class="text-sm text-slate-600">Energy is stored in several fundamental physical configurations:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Kinetic Store</span>
+                    <p class="text-xs text-slate-600 mt-1">Associated with the motion of a mass. Calculated as: <i>E<sub>k</sub> = ½ m v<sup>2</sup></i>.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Gravitational Store</span>
+                    <p class="text-xs text-slate-600 mt-1">Associated with the vertical position of a mass in a gravitational field: <i>E<sub>p</sub> = m g h</i>.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Chemical Store</span>
+                    <p class="text-xs text-slate-600 mt-1">Stored in atomic bonds and molecular arrangements (fuels, food, batteries).</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Electrical Store</span>
+                    <p class="text-xs text-slate-600 mt-1">Stored in electrostatic fields around charged particles.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Internal Store</span>
+                    <p class="text-xs text-slate-600 mt-1">The sum of the random kinetic and potential energies of the particles in a substance.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <span class="font-bold text-indigo-800 text-sm">Nuclear Store</span>
+                    <p class="text-xs text-slate-600 mt-1">Associated with the binding forces holding nucleons together: <i>ΔE = Δm c<sup>2</sup></i>.</p>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-950 mt-6">Interactive: Hydroelectric Dam Energy Transfer</h3>
+            <p class="text-sm">
+                A hydroelectric dam is an excellent example of gravitational potential energy turning into kinetic energy and then electricity. However, friction and electrical resistance inevitably cause some energy to be dissipated as thermal (internal) energy.
+            </p>
+
+            <!-- Hydroelectric Dam Simulator -->
+            <div class="canvas-container h-96 flex flex-col justify-between p-4" id="dam-sandbox">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>System: <span class="text-indigo-400">Hydroelectric Energy Transfer</span></div>
+                    <div>Input Potential Power: <span id="dam-power-in" class="text-yellow-400 font-bold">0.0 W</span></div>
+                    <div>Output Electrical Power: <span id="dam-power-out" class="text-emerald-400 font-bold">0.0 W</span></div>
+                </div>
+
+                <div class="relative w-full h-52 flex items-center justify-center">
+                    <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                        <!-- Dam structure -->
+                        <path d="M 40 40 L 140 40 L 170 170 L 40 170 Z" fill="#475569" stroke="#1e293b" stroke-width="2" />
+                        
+                        <!-- Left Reservoir Water -->
+                        <rect x="40" y="60" width="100" height="110" fill="#3b82f6" fill-opacity="0.7" id="svg-dam-reservoir" />
+                        
+                        <!-- Water intake tube (Penstock) -->
+                        <path d="M 110 90 L 180 150 L 220 150" fill="none" stroke="#1e293b" stroke-width="12" />
+                        <path d="M 110 90 L 180 150 L 220 150" fill="none" stroke="#60a5fa" stroke-width="6" id="svg-water-flow" stroke-dasharray="8" />
+
+                        <!-- Turbine Spinning Indicator -->
+                        <circle cx="180" cy="150" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+                        <line x1="180" y1="136" x2="180" y2="164" stroke="#ffffff" stroke-width="3" id="svg-turbine-blade" />
+
+                        <!-- Generator -->
+                        <rect x="220" y="135" width="30" height="30" fill="#f59e0b" rx="2" />
+                        <text x="235" y="153" font-size="8" fill="#000" text-anchor="middle" font-weight="bold">GEN</text>
+
+                        <!-- Power lines to towers -->
+                        <path d="M 250 150 Q 280 120 300 120" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4" id="svg-electricity-spark" />
+                        
+                        <!-- Transmission Tower -->
+                        <g transform="translate(290, 90)">
+                            <line x1="10" y1="60" x2="20" y2="10" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="30" y1="60" x2="20" y2="10" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="5" y1="35" x2="35" y2="35" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="0" y1="15" x2="40" y2="15" stroke="#94a3b8" stroke-width="2" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs items-center">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Water Height (h): <span id="dam-height-lbl">15 m</span></label>
+                        <input type="range" id="dam-height-slider" min="5" max="25" value="15" class="w-full bg-slate-700 h-1 rounded" oninput="updateDamSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Intake Flow (Q): <span id="dam-flow-lbl">50 kg/s</span></label>
+                        <input type="range" id="dam-flow-slider" min="10" max="100" value="50" class="w-full bg-slate-700 h-1 rounded" oninput="updateDamSim()">
+                    </div>
+                    <div class="bg-black/40 p-2 rounded text-[10px] font-mono border border-slate-700 space-y-1">
+                        <div class="flex justify-between"><span>Useful Electrical:</span> <span class="text-emerald-400" id="dam-useful">76.5%</span></div>
+                        <div class="flex justify-between"><span>Turbine Friction Loss:</span> <span class="text-red-400">15.0%</span></div>
+                        <div class="flex justify-between"><span>Generator Heat Loss:</span> <span class="text-red-400">8.5%</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Defining & Calculating Work Done -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">2. Defining and Calculating Work Done</h2>
+            <p>
+                In physics, <strong>work is done</strong> whenever a force displaces an object through a distance in the direction of the force. Doing work is the mechanism by which energy is transferred between stores.
+            </p>
+            <div class="derivation-block text-center text-lg space-y-2">
+                <div class="formula font-bold text-indigo-950">Work Done = Force × displacement</div>
+                <div class="formula font-bold text-indigo-950">W = F · s</div>
+                <div class="text-xs text-slate-600">Unit: <strong>Joules (J)</strong>. 1 Joule is defined as the work done (or energy transferred) when a constant force of 1 Newton moves an object through a distance of 1 meter.</div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-950">Work Done when Force is at an Angle</h3>
+            <p class="text-sm">
+                If the force is not aligned with the direction of motion, only the component of the force parallel to the displacement does work:
+            </p>
+            <div class="derivation-block text-center">
+                <div class="formula font-bold text-indigo-900 text-xl">W = F · s · cos θ</div>
+                <p class="text-xs text-slate-500 mt-2">Where <i>θ</i> is the angle between the applied force vector and the displacement vector.</p>
+            </div>
+
+            <!-- Work Done at an Angle Simulator -->
+            <div class="canvas-container h-80 bg-slate-900 p-4 flex flex-col justify-between" id="angle-sandbox">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Simulator: <span class="text-indigo-400">Pulling a Sled at an Angle</span></div>
+                    <div>Applied Force F: <span id="angle-f-lbl" class="text-indigo-300 font-bold">50 N</span></div>
+                    <div>Angle θ: <span id="angle-theta-lbl" class="text-amber-300 font-bold">30°</span></div>
+                </div>
+
+                <div class="relative w-full h-44 flex items-center justify-center">
+                    <svg width="340" height="170" viewBox="0 0 340 170" class="overflow-visible">
+                        <!-- Ground base line -->
+                        <line x1="20" y1="130" x2="320" y2="130" stroke="#475569" stroke-width="2" />
+                        
+                        <!-- Measurement Ticks -->
+                        <path d="M 20 130 L 20 138 M 70 130 L 70 138 M 120 130 L 120 138 M 170 130 L 170 138 M 220 130 L 220 138 M 270 130 L 270 138 M 320 130 L 320 138" stroke="#475569" stroke-width="1" />
+                        <text x="20" y="150" font-size="8" fill="#94a3b8" text-anchor="middle">0m</text>
+                        <text x="170" y="150" font-size="8" fill="#94a3b8" text-anchor="middle">10m</text>
+                        <text x="320" y="150" font-size="8" fill="#94a3b8" text-anchor="middle">20m</text>
+
+                        <!-- Box (Sled) group -->
+                        <g id="pull-box" transform="translate(20, 100)">
+                            <!-- Main Box -->
+                            <rect x="0" y="0" width="40" height="30" fill="#3b82f6" stroke="#1e293b" stroke-width="1.5" rx="2" />
+                            <text x="20" y="18" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">m = 5kg</text>
+
+                            <!-- Force Vector arrow (Applied) -->
+                            <path id="svg-force-arrow" d="M 40 15 L 90 15" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow-red)" />
+                            
+                            <!-- Horizontal components (F cos theta) -->
+                            <path id="svg-force-fx" d="M 40 15 L 90 15" stroke="#10b981" stroke-width="2" stroke-dasharray="3" marker-end="url(#arrow-green)" opacity="0.6" />
+                            <text x="65" y="30" font-size="8" fill="#10b981" font-weight="semibold" id="svg-lbl-fx">Fx</text>
+
+                            <!-- Vertical components (F sin theta) -->
+                            <path id="svg-force-fy" d="M 40 15 L 40 -15" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3" marker-end="url(#arrow-blue)" opacity="0.6" />
+                            <text x="26" y="-5" font-size="8" fill="#3b82f6" font-weight="semibold" id="svg-lbl-fy">Fy</text>
+                        </g>
+
+                        <defs>
+                            <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ef4444" /></marker>
+                            <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#10b981" /></marker>
+                            <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3b82f6" /></defs>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Applied Force (F): <span id="angle-f-slider-lbl">50 N</span></label>
+                        <input type="range" id="angle-f-slider" min="10" max="100" value="50" class="w-full bg-slate-700 h-1 rounded" oninput="updateAngleSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Angle (θ): <span id="angle-theta-slider-lbl">30°</span></label>
+                        <input type="range" id="angle-theta-slider" min="0" max="90" value="30" class="w-full bg-slate-700 h-1 rounded" oninput="updateAngleSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Displacement (s): <span id="angle-s-slider-lbl">10 m</span></label>
+                        <input type="range" id="angle-s-slider" min="2" max="25" value="10" class="w-full bg-slate-700 h-1 rounded" oninput="updateAngleSim()">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="runAnglePullTest()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded flex-1 transition text-center">Pull Sled</button>
+                        <button onclick="resetAngleSim()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-3 rounded transition">Reset</button>
+                    </div>
+                </div>
+                
+                <!-- Equations Breakdown Overlay -->
+                <div class="text-[11px] font-mono text-slate-300 mt-2 border-t border-slate-700/50 pt-2 flex flex-col md:flex-row justify-between">
+                    <div>Parallel Pulling Force Component: <i>F<sub>x</sub> = F cos θ = <span id="math-fx">43.3</span> N</i></div>
+                    <div>Vertical Lifting Force Component: <i>F<sub>y</sub> = F sin θ = <span id="math-fy">25.0</span> N</i></div>
+                    <div class="text-amber-400 font-bold">Work Done W = F<sub>x</sub> · s = <span id="math-work">433.0</span> J</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Graphical Work Done -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">3. Graphical Work: Area Under the Curve</h2>
+            <p>
+                When the applied force varies over displacement, simple arithmetic multiplication (<i>W = F · s</i>) fails. Instead, <strong>work done is equal to the area under the force-displacement graph</strong>.
+            </p>
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <ul class="list-disc ml-6 space-y-2 text-sm text-slate-700">
+                    <li><strong>Constant Force:</strong> Area is a simple rectangle (Height <i>F</i> × Width <i>s</i>).</li>
+                    <li><strong>Linearly Varying Force (e.g., Springs):</strong> Area is a triangle or a trapezoid.</li>
+                    <li><strong>Complex Variable Force:</strong> The area is estimated by breaking the graph into smaller geometric columns or taking the integral: <i>W = ∫ F(s) ds</i>.</li>
+                    <li><strong>Negative Force:</strong> Areas below the displacement axis (negative force) represent negative work done (energy being removed from the object).</li>
+                </ul>
+            </div>
+
+            <!-- Dynamic Area Sandbox -->
+            <div class="canvas-container h-[420px] bg-slate-950 p-4 flex flex-col justify-between" id="sandbox-area">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Interactive: <span class="text-indigo-400 font-bold">Force-Displacement Area Sandbox</span></div>
+                    <div>Net Work Done: <span id="graph-work-lbl" class="text-emerald-400 font-bold">150.0 J</span></div>
+                </div>
+
+                <!-- Custom SVG Graph plotting constant and linearly changing fields -->
+                <div class="relative w-full h-56 flex items-center justify-center">
+                    <svg width="340" height="200" viewBox="0 0 340 200" id="svg-sandbox-graph" class="overflow-visible">
+                        <!-- Horizontal/Vertical Grid Guides -->
+                        <line x1="40" y1="160" x2="320" y2="160" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="40" y1="100" x2="320" y2="100" stroke="#475569" stroke-width="1.5" /> <!-- displacement axis -->
+                        <line x1="40" y1="40" x2="320" y2="40" stroke="#334155" stroke-dasharray="2" />
+                        
+                        <line x1="40" y1="30" x2="40" y2="170" stroke="#475569" stroke-width="1.5" /> <!-- force axis -->
+                        <line x1="133" y1="30" x2="133" y2="170" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="226" y1="30" x2="226" y2="170" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="320" y1="30" x2="320" y2="170" stroke="#334155" stroke-dasharray="2" />
+
+                        <!-- Axis Labels -->
+                        <text x="35" y="103" font-size="8" fill="#94a3b8" text-anchor="end">0 N</text>
+                        <text x="35" y="43" font-size="8" fill="#94a3b8" text-anchor="end">+20 N</text>
+                        <text x="35" y="163" font-size="8" fill="#94a3b8" text-anchor="end">-20 N</text>
+
+                        <text x="40" y="113" font-size="8" fill="#94a3b8" text-anchor="middle">0 m</text>
+                        <text x="133" y="113" font-size="8" fill="#94a3b8" text-anchor="middle">10 m</text>
+                        <text x="226" y="113" font-size="8" fill="#94a3b8" text-anchor="middle">20 m</text>
+                        <text x="320" y="113" font-size="8" fill="#94a3b8" text-anchor="middle">30 m</text>
+
+                        <text x="325" y="95" font-size="9" fill="#94a3b8" font-weight="bold">s</text>
+                        <text x="45" y="25" font-size="9" fill="#94a3b8" font-weight="bold">F</text>
+
+                        <!-- Areas Polygons (Filled dynamically by JS) -->
+                        <path id="svg-area-1" fill="#10b981" fill-opacity="0.25" d="M 40 100 L 40 40 L 133 40 L 133 100 Z" />
+                        <path id="svg-area-2" fill="#10b981" fill-opacity="0.25" d="M 133 100 L 133 40 L 226 100 L 226 100 Z" />
+                        <path id="svg-area-3" fill="#ef4444" fill-opacity="0.25" d="M 226 100 L 226 130 L 320 130 L 320 100 Z" />
+
+                        <!-- Plotting Lines -->
+                        <path id="svg-graph-line" d="M 40 40 L 133 40 L 226 100 L 320 130" fill="none" stroke="#6366f1" stroke-width="4" />
+                    </svg>
+                </div>
+
+                <!-- Sliders for Manipulating forces in real time -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs mt-2">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Force 0m to 10m (F₁):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-f1">+20 N</span>
+                        </label>
+                        <input type="range" id="slider-f1" min="-20" max="30" value="20" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Force at 20m (F₂):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-f2">0 N</span>
+                        </label>
+                        <input type="range" id="slider-f2" min="-20" max="30" value="0" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Force 20m to 30m (F₃):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-f3">-10 N</span>
+                        </label>
+                        <input type="range" id="slider-f3" min="-20" max="30" value="-10" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                </div>
+
+                <!-- Numerical Area breakdown equations -->
+                <div class="text-[11px] font-mono text-slate-300 border-t border-slate-800 pt-2 flex flex-col md:flex-row justify-between mt-2">
+                    <div>Area 1 (0 to 10m): <span id="math-area-1" class="text-emerald-400 font-bold">200.0 J</span></div>
+                    <div>Area 2 (10 to 20m): <span id="math-area-2" class="text-emerald-400 font-bold">100.0 J</span></div>
+                    <div>Area 3 (20 to 30m): <span id="math-area-3" class="text-red-400 font-bold">-100.0 J</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculation Challenges Section -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200 space-y-6">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Challenges Workbook</h3>
+                    <span class="text-slate-400 font-mono text-sm">[13 Marks]</span>
+                </div>
+                
+                <!-- Part A: Variable Force Graph -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-md text-indigo-950">Part A: Variable Force Graph</h4>
+                    <p class="text-sm">
+                        A 5.0 kg mass is pushed along a straight line by a net force described in the graph below. The object starts completely at rest (velocity <i>v</i> = 0 m s<sup>–1</sup>) at time <i>t</i> = 0 s and displacement <i>x</i> = 0 m.
+                    </p>
+
+                    <!-- Static SVG Graph for the Exercise -->
+                    <div class="canvas-container h-64 bg-white border border-slate-100 flex items-center justify-center p-2">
+                        <svg width="400" height="220" viewBox="0 0 400 220" class="overflow-visible max-w-sm w-full h-full">
+                            <!-- Grid Lines -->
+                            <line x1="50" y1="170" x2="350" y2="170" stroke="#e2e8f0" />
+                            <line x1="50" y1="120" x2="350" y2="120" stroke="#94a3b8" stroke-width="1.5" /> <!-- displacement line -->
+                            <line x1="50" y1="40" x2="350" y2="40" stroke="#e2e8f0" />
+                            
+                            <line x1="50" y1="30" x2="50" y2="180" stroke="#94a3b8" stroke-width="1.5" /> <!-- force line -->
+                            <line x1="150" y1="30" x2="150" y2="180" stroke="#e2e8f0" stroke-dasharray="3" />
+                            <line x1="250" y1="30" x2="250" y2="180" stroke="#e2e8f0" stroke-dasharray="3" />
+                            <line x1="350" y1="30" x2="350" y2="180" stroke="#e2e8f0" stroke-dasharray="3" />
+
+                            <!-- Ticks & Labels -->
+                            <text x="45" y="123" font-size="8" fill="#64748b" text-anchor="end">0</text>
+                            <text x="45" y="43" font-size="8" fill="#64748b" text-anchor="end">+20</text>
+                            <text x="45" y="173" font-size="8" fill="#64748b" text-anchor="end">-10</text>
+
+                            <text x="50" y="133" font-size="8" fill="#64748b" text-anchor="middle">0 m</text>
+                            <text x="150" y="133" font-size="8" fill="#64748b" text-anchor="middle">10 m</text>
+                            <text x="250" y="133" font-size="8" fill="#64748b" text-anchor="middle">20 m</text>
+                            <text x="350" y="133" font-size="8" fill="#64748b" text-anchor="middle">30 m</text>
+
+                            <text x="365" y="115" font-size="10" fill="#64748b" font-weight="bold">x</text>
+                            <text x="55" y="25" font-size="10" fill="#64748b" font-weight="bold">F (N)</text>
+
+                            <!-- Areas Polygons -->
+                            <path fill="#10b981" fill-opacity="0.15" d="M 50 120 L 50 40 L 150 40 L 150 120 Z" />
+                            <path fill="#10b981" fill-opacity="0.15" d="M 150 120 L 150 40 L 250 120 Z" />
+                            <path fill="#ef4444" fill-opacity="0.15" d="M 250 120 L 250 160 L 350 160 L 350 120 Z" />
+
+                            <!-- Line plotting -->
+                            <path d="M 50 40 L 150 40 L 250 120 L 350 160" fill="none" stroke="#4f46e5" stroke-width="3" />
+                        </svg>
+                    </div>
+
+                    <!-- Exercises Workbook Grid -->
+                    <div class="space-y-6 text-sm">
+                        <!-- Q1 -->
+                        <div class="p-4 bg-slate-50 rounded-lg space-y-2 border">
+                            <p class="font-bold">1. How much work was done on the object during the first 20 meters? [3 marks]</p>
+                            <div class="flex gap-4 items-center">
+                                <input type="number" id="input-task-1" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Work Done">
+                                <span class="text-slate-500 font-semibold">J</span>
+                                <span id="mark-q1" class="hidden font-bold ml-2"></span>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="p-4 bg-slate-50 rounded-lg space-y-2 border">
+                            <p class="font-bold">2. How much work was done to move the object from 20 meters to 30 meters? [2 marks]</p>
+                            <div class="flex gap-4 items-center">
+                                <input type="number" id="input-task-2" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Work Done">
+                                <span class="text-slate-500 font-semibold">J</span>
+                                <span id="mark-q2" class="hidden font-bold ml-2"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: Force at an Angle -->
+                <div class="space-y-4 border-t pt-6">
+                    <h4 class="font-bold text-md text-indigo-950">Part B: Angled Forces and Displacements</h4>
+                    
+                    <div class="space-y-6 text-sm">
+                        <!-- Q3 -->
+                        <div class="p-4 bg-slate-50 rounded-lg space-y-4 border">
+                            <div>
+                                <p class="font-semibold text-indigo-950">Scenario A: Suitcase Transit</p>
+                                <p class="text-slate-600 mt-1">A student pulls a suitcase across an airport floor using a force of 70 N applied at an angle of 30° above the horizontal. The suitcase moves 44 m horizontally.</p>
+                            </div>
+                            <div class="space-y-4 pl-2 border-l-2 border-indigo-200">
+                                <div class="space-y-2">
+                                    <p class="font-bold">3. a) Calculate the work done by the pulling force. [3 marks]</p>
+                                    <div class="flex gap-4 items-center">
+                                        <input type="number" id="input-task-3a" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Work Done" step="0.1">
+                                        <span class="text-slate-500 font-semibold">J</span>
+                                        <span id="mark-q3a" class="hidden font-bold ml-2"></span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <p class="font-bold">3. b) Explain why only the horizontal component of the pulling force contributes to the work done. [2 marks]</p>
+                                    <textarea id="input-task-3b" class="w-full p-4 border border-slate-300 rounded-lg h-24 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Provide explanation..."></textarea>
+                                    <span id="mark-q3b" class="hidden font-bold block mt-1"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="p-4 bg-slate-50 rounded-lg space-y-4 border">
+                            <div>
+                                <p class="font-semibold text-indigo-950">Scenario B: Warehouse Crate Displacement</p>
+                                <p class="text-slate-600 mt-1">A warehouse worker pushes a large crate across a factory floor. The worker does 5400 J of work while pushing the crate 15 m with the force acting at an angle of 20° to the direction of motion.</p>
+                            </div>
+                            <div class="space-y-2 pl-2 border-l-2 border-indigo-200">
+                                <p class="font-bold">4. Calculate the force applied by the worker. [3 marks]</p>
+                                <div class="flex gap-4 items-center mt-1">
+                                    <input type="number" id="input-task-4" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Force" step="0.1">
+                                    <span class="text-slate-500 font-semibold">N</span>
+                                    <span id="mark-q4" class="hidden font-bold ml-2"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkAnswersWorkbook()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-workbook')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solutions</button>
+                </div>
+                <p id="msg-workbook" class="mt-4 font-medium"></p>
+                <div id="sol-workbook" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-6 shadow-inner">
+                    <h4 class="font-bold text-indigo-900 border-b border-slate-200 pb-2 text-lg">Detailed Solutions Workbook</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold underline">1. Work Done during the first 20 m</p>
+                            <p>The work done is equal to the area under the force-displacement graph from 0 m to 20 m:</p>
+                            <ul class="list-disc ml-5 font-mono italic">
+                                <li>Area (0 to 10 m) = rectangle = base × height = 10 m × 20 N = 200 J</li>
+                                <li>Area (10 to 20 m) = triangle = ½ × base × height = ½ × 10 m × 20 N = 100 J</li>
+                                <li>Total Work = 200 J + 100 J = <b>300 J</b></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-bold underline">2. Work Done from 20 m to 30 m</p>
+                            <p>Between 20 m and 30 m, the applied force is constant at –10 N. The displacement is 10 m:</p>
+                            <p><i>W = F · s = (–10 N) × 10 m = <b>–100 J</b></i>.</p>
+                            <p class="italic text-xs text-slate-500">(The negative value indicates that energy is being removed from the mass by the opposing force).</p>
+                        </div>
+                        <div>
+                            <p class="font-bold underline">3. a) Suitcase Work Done Calculation</p>
+                            <p>We use the angled work formula: <i>W = F · s · cos θ</i></p>
+                            <p><i>W = 70 N × 44 m × cos(30°)</i></p>
+                            <p><i>W = 3080 × 0.86603 ≈ <b>2667.4 J</b></i> (or 2.67 kJ).</p>
+                        </div>
+                        <div>
+                            <p class="font-bold underline">3. b) Suitcase Component Explanation</p>
+                            <p>Only the force component in the direction of displacement performs mechanical work. The vertical force component (<i>F sin θ</i>) is completely perpendicular (90°) to the horizontal movement. Since cos(90°) = 0, the vertical component contributes 0 J of work, while the horizontal component (<i>F cos θ</i>) acts directly along the direction of motion.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold underline">4. Warehouse Crate Force Calculation</p>
+                            <p>We rearrange the angled work formula: <i>W = F · s · cos θ</i> to solve for the applied force <i>F</i>:</p>
+                            <p><i>F = W / (s · cos θ)</i></p>
+                            <p><i>F = 5400 J / (15 m × cos(20°))</i></p>
+                            <p><i>F = 5400 J / (15 × 0.93969)</i></p>
+                            <p><i>F = 5400 / 14.0954 ≈ <b>383.1 N</b></i> (or 383 N).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check -->
+        <section class="space-y-8 bg-indigo-50/30 p-8 rounded-3xl border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. What does the Law of Conservation of Energy state?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">A: Energy can be created and destroyed, but only in nuclear fission reactions.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">B: Energy cannot be created or destroyed; it can only be transformed from one form/store to another.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">C: Kinetic energy is always strictly conserved in every type of physical collision.</button>
+                        <button onclick="checkMCQ(1, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">D: The total mechanical energy of an object is always constant even in the presence of air resistance.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. Under which condition is mechanical work defined as being done on an object?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">A: When a force is applied to an object, regardless of whether it undergoes movement.</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">B: When an object moves at a constant velocity, regardless of whether a net force acts on it.</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">C: When a force acts on an object and displaces it in the direction of the force.</button>
+                        <button onclick="checkMCQ(2, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">D: When gravity acts vertically on a stationary book resting on a table.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. A block is pulled 5.0 m along a frictionless horizontal floor by a force of 20 N acting at an angle of 60° above the horizontal. How much work is done on the block?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">A: 100 J</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">B: 86.6 J</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">C: 50 J</button>
+                        <button onclick="checkMCQ(3, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">D: 0 J</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. How can work done be calculated from a Force-Displacement graph where the force varies over distance?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">A: By calculating the gradient of the graph line.</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: By calculating the area under the force-displacement curve.</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">C: By multiplying the maximum force by the total displacement.</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">D: By dividing the final force by the total displacement.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. A passenger holds a heavy suitcase completely still while riding on a horizontal moving airport travelator at constant velocity. What is the total mechanical work done by the passenger's upward vertical holding force on the suitcase?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">A: It equals the weight of the suitcase multiplied by the length of the travelator.</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">B: It is zero (0 J) because the vertical holding force is perpendicular (90°) to the horizontal displacement, and cos(90°) = 0.</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">C: It equals the kinetic energy gained by the suitcase during its motion.</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">D: It is negative because gravity does opposing work on the mass.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-indigo-950 text-indigo-200 py-12 px-6 text-center text-sm border-t border-indigo-900">
+        <p>&copy; 2026 Work Done & Energy Conservation Learning Module. Variables and equations formatted for standard physical representation.</p>
+    </footer>
+
+    <script>
+        // --- 1. HYDROELECTRIC DAM SIMULATOR ---
+        let damHeight = 15;
+        let damFlow = 50;
+        let damAnimId;
+        let p_in = 0;
+        let p_out = 0;
+        let p_wasted = 0;
+
+        function updateDamSim() {
+            damHeight = parseFloat(document.getElementById('dam-height-slider').value);
+            damFlow = parseFloat(document.getElementById('dam-flow-slider').value);
+
+            document.getElementById('dam-height-lbl').innerText = damHeight + ' m';
+            document.getElementById('dam-flow-lbl').innerText = damFlow + ' kg/s';
+
+            // Potential energy rate: P = mgh/t = Q g h where Q = dm/dt (flow rate)
+            const g = 9.81;
+            p_in = damFlow * g * damHeight;
+            
+            // Efficiency coefficients: Turbine = 0.85, Generator = 0.90 -> Net = 0.765
+            p_out = p_in * 0.765;
+            p_wasted = p_in - p_out;
+
+            document.getElementById('dam-power-in').innerText = Math.round(p_in).toLocaleString() + ' W';
+            document.getElementById('dam-power-out').innerText = Math.round(p_out).toLocaleString() + ' W';
+
+            // Resize reservoir visually
+            const reservoir = document.getElementById('svg-dam-reservoir');
+            // Height range 5 to 25 -> reservoir height from 60 to 110 (Y changes)
+            // mapped from min:60 (h=25) to max:140 (h=5)
+            const mappedY = 170 - (damHeight * 4.4);
+            reservoir.setAttribute('y', mappedY);
+            reservoir.setAttribute('height', 170 - mappedY);
+
+            // Speed of particles in dash-array depends on flow rate
+            const flowLine = document.getElementById('svg-water-flow');
+            // scale flow rate to animation speed
+            const speed = (damFlow / 100) * 20 + 2; 
+            flowLine.style.strokeDashoffset = (performance.now() / 1000) * speed * -10;
+        }
+
+        // Rotate Turbine blade
+        let turbineAngle = 0;
+        function animateTurbine(timestamp) {
+            updateDamSim(); // refresh numbers and water dash offset
+            
+            // Rotation speed depends on flow rate
+            const speedFactor = (damFlow / 100) * 8 + 1;
+            turbineAngle += speedFactor;
+            if (turbineAngle >= 360) turbineAngle -= 360;
+
+            const turbineBlade = document.getElementById('svg-turbine-blade');
+            turbineBlade.setAttribute('transform', `rotate(${turbineAngle} 180 150)`);
+
+            // Flickering electricity spark line
+            const spark = document.getElementById('svg-electricity-spark');
+            if (Math.random() > 0.4) {
+                spark.setAttribute('stroke', '#60a5fa');
+                spark.setAttribute('stroke-width', '2');
+            } else {
+                spark.setAttribute('stroke', '#f59e0b');
+                spark.setAttribute('stroke-width', '1');
+            }
+
+            damAnimId = requestAnimationFrame(animateTurbine);
+        }
+        animateTurbine();
+
+
+        // --- 2. WORK DONE AT AN ANGLE SIMULATOR ---
+        let angleF = 50;
+        let angleTheta = 30;
+        let angleS = 10;
+        let angleAnimActive = false;
+        let angleAnimId;
+        let angleBoxX = 20;
+
+        function updateAngleSim() {
+            if (angleAnimActive) return;
+            angleF = parseFloat(document.getElementById('angle-f-slider').value);
+            angleTheta = parseFloat(document.getElementById('angle-theta-slider').value);
+            angleS = parseFloat(document.getElementById('angle-s-slider').value);
+
+            document.getElementById('angle-f-lbl').innerText = angleF + ' N';
+            document.getElementById('angle-theta-lbl').innerText = angleTheta + '°';
+            document.getElementById('angle-f-slider-lbl').innerText = angleF + ' N';
+            document.getElementById('angle-theta-slider-lbl').innerText = angleTheta + '°';
+            document.getElementById('angle-s-slider-lbl').innerText = angleS + ' m';
+
+            // Math break downs
+            const radians = angleTheta * Math.PI / 180;
+            const fx = angleF * Math.cos(radians);
+            const fy = angleF * Math.sin(radians);
+            const work = fx * angleS;
+
+            document.getElementById('math-fx').innerText = fx.toFixed(1);
+            document.getElementById('math-fy').innerText = fy.toFixed(1);
+            document.getElementById('math-work').innerText = work.toFixed(1);
+
+            // Vector arrow positioning
+            // Base arrow scale: 50 N -> 50 px length
+            const arrowLength = angleF;
+            const targetX = 40 + arrowLength * Math.cos(radians);
+            const targetY = 15 - arrowLength * Math.sin(radians); // up is negative Y
+
+            document.getElementById('svg-force-arrow').setAttribute('d', `M 40 15 L ${targetX} ${targetY}`);
+            document.getElementById('svg-force-fx').setAttribute('d', `M 40 15 L ${targetX} 15`);
+            document.getElementById('svg-force-fy').setAttribute('d', `M 40 15 L 40 ${targetY}`);
+
+            document.getElementById('svg-lbl-fx').setAttribute('x', 40 + (targetX - 40) / 2);
+            document.getElementById('svg-lbl-fy').setAttribute('y', 15 + (targetY - 15) / 2);
+        }
+
+        function runAnglePullTest() {
+            if (angleAnimActive) return;
+            angleAnimActive = true;
+            
+            // disable sliders
+            document.getElementById('angle-f-slider').disabled = true;
+            document.getElementById('angle-theta-slider').disabled = true;
+            document.getElementById('angle-s-slider').disabled = true;
+
+            const box = document.getElementById('pull-box');
+            let currentS = 0;
+            const stepVal = 0.2;
+
+            function step() {
+                if (currentS <= angleS) {
+                    // scale 1 meter to 12 pixels
+                    angleBoxX = 20 + (currentS * 12);
+                    box.setAttribute('transform', `translate(${angleBoxX}, 100)`);
+                    currentS += stepVal;
+                    angleAnimId = requestAnimationFrame(step);
+                } else {
+                    angleAnimActive = false;
+                    document.getElementById('angle-f-slider').disabled = false;
+                    document.getElementById('angle-theta-slider').disabled = false;
+                    document.getElementById('angle-s-slider').disabled = false;
+                }
+            }
+            step();
+        }
+
+        function resetAngleSim() {
+            cancelAnimationFrame(angleAnimId);
+            angleAnimActive = false;
+            document.getElementById('angle-f-slider').disabled = false;
+            document.getElementById('angle-theta-slider').disabled = false;
+            document.getElementById('angle-s-slider').disabled = false;
+            
+            angleBoxX = 20;
+            document.getElementById('pull-box').setAttribute('transform', `translate(20, 100)`);
+            updateAngleSim();
+        }
+
+        updateAngleSim();
+
+
+        // --- 3. FORCE-DISPLACEMENT AREA SANDBOX ---
+        let f1 = 20;
+        let f2 = 0;
+        let f3 = -10;
+
+        function updateGraphSandbox() {
+            f1 = parseFloat(document.getElementById('slider-f1').value);
+            f2 = parseFloat(document.getElementById('slider-f2').value);
+            f3 = parseFloat(document.getElementById('slider-f3').value);
+
+            // update labels
+            document.getElementById('lbl-f1').innerText = (f1 > 0 ? '+' : '') + f1 + ' N';
+            document.getElementById('lbl-f2').innerText = (f2 > 0 ? '+' : '') + f2 + ' N';
+            document.getElementById('lbl-f3').innerText = (f3 > 0 ? '+' : '') + f3 + ' N';
+
+            // calculate areas (each interval is 10 meters wide)
+            // Area 1: constant rectangle F1
+            const a1 = f1 * 10;
+            
+            // Area 2: trapezoid from F1 to F2
+            const a2 = 0.5 * (f1 + f2) * 10;
+
+            // Area 3: constant rectangle F3
+            const a3 = f3 * 10;
+
+            const totalWork = a1 + a2 + a3;
+
+            document.getElementById('graph-work-lbl').innerText = totalWork.toFixed(1) + ' J';
+            
+            // Math displays
+            const m1 = document.getElementById('math-area-1');
+            const m2 = document.getElementById('math-area-2');
+            const m3 = document.getElementById('math-area-3');
+
+            m1.innerText = a1.toFixed(1) + ' J';
+            m1.className = a1 >= 0 ? "text-emerald-400 font-bold" : "text-red-400 font-bold";
+            m2.innerText = a2.toFixed(1) + ' J';
+            m2.className = a2 >= 0 ? "text-emerald-400 font-bold" : "text-red-400 font-bold";
+            m3.innerText = a3.toFixed(1) + ' J';
+            m3.className = a3 >= 0 ? "text-emerald-400 font-bold" : "text-red-400 font-bold";
+
+            // update SVG polygons
+            // Y mapped from +20N (40px) to -20N (160px). Scale factor: 0N is 100px.
+            // Formula: Y = 100 - (Force * 3)
+            const y_f1 = 100 - (f1 * 3);
+            const y_f2 = 100 - (f2 * 3);
+            const y_f3 = 100 - (f3 * 3);
+
+            // Area 1
+            const d_a1 = `M 40 100 L 40 ${y_f1} L 133 ${y_f1} L 133 100 Z`;
+            document.getElementById('svg-area-1').setAttribute('d', d_a1);
+            document.getElementById('svg-area-1').setAttribute('fill', a1 >= 0 ? '#10b981' : '#ef4444');
+
+            // Area 2
+            const d_a2 = `M 133 100 L 133 ${y_f1} L 226 ${y_f2} L 226 100 Z`;
+            document.getElementById('svg-area-2').setAttribute('d', d_a2);
+            document.getElementById('svg-area-2').setAttribute('fill', a2 >= 0 ? '#10b981' : '#ef4444');
+
+            // Area 3
+            const d_a3 = `M 226 100 L 226 ${y_f3} L 320 ${y_f3} L 320 100 Z`;
+            document.getElementById('svg-area-3').setAttribute('d', d_a3);
+            document.getElementById('svg-area-3').setAttribute('fill', a3 >= 0 ? '#10b981' : '#ef4444');
+
+            // Graph line path
+            document.getElementById('svg-graph-line').setAttribute('d', `M 40 ${y_f1} L 133 ${y_f1} L 226 ${y_f2} L 226 ${y_f3} L 320 ${y_f3}`);
+        }
+
+        updateGraphSandbox();
+
+
+        // --- 4. CALCULATION CHALLENGES WORKBOOK ---
+        function checkAnswersWorkbook() {
+            let correctCount = 0;
+
+            // Q1 (originally Q3) - work first 20m: 300
+            const q1Val = parseFloat(document.getElementById('input-task-1').value);
+            const markQ1 = document.getElementById('mark-q1');
+            markQ1.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if (Math.abs(q1Val - 300) < 5) {
+                markQ1.innerText = "✓ Correct";
+                markQ1.classList.add('text-green-600');
+                correctCount++;
+            } else {
+                markQ1.innerText = "✗ Incorrect (calculate total area segments under the curve)";
+                markQ1.classList.add('text-red-600');
+            }
+            markQ1.classList.remove('hidden');
+
+            // Q2 (originally Q6) - work from 20 to 30m: -100
+            const q2Val = parseFloat(document.getElementById('input-task-2').value);
+            const markQ2 = document.getElementById('mark-q2');
+            markQ2.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if (Math.abs(q2Val - (-100)) < 2 || q2Val === -100) {
+                markQ2.innerText = "✓ Correct";
+                markQ2.classList.add('text-green-600');
+                correctCount++;
+            } else {
+                markQ2.innerText = "✗ Incorrect (remember that force is negative, so work is negative)";
+                markQ2.classList.add('text-red-600');
+            }
+            markQ2.classList.remove('hidden');
+
+            // Q3a - suitcase work: ~2667.4 J (70 * 44 * cos(30))
+            const q3aVal = parseFloat(document.getElementById('input-task-3a').value);
+            const markQ3a = document.getElementById('mark-q3a');
+            markQ3a.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if (Math.abs(q3aVal - 2667.4) < 5) {
+                markQ3a.innerText = "✓ Correct";
+                markQ3a.classList.add('text-green-600');
+                correctCount++;
+            } else {
+                markQ3a.innerText = "✗ Incorrect (Hint: use W = F · s · cos θ)";
+                markQ3a.classList.add('text-red-600');
+            }
+            markQ3a.classList.remove('hidden');
+
+            // Q3b - suitcase explanation
+            const q3bText = document.getElementById('input-task-3b').value.toLowerCase();
+            const markQ3b = document.getElementById('mark-q3b');
+            markQ3b.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if (q3bText.length > 15 && (q3bText.includes('perpendicular') || q3bText.includes('direction') || q3bText.includes('horizontal') || q3bText.includes('cos') || q3bText.includes('angle') || q3bText.includes('component'))) {
+                markQ3b.innerText = "✓ Correctly Analyzed";
+                markQ3b.classList.add('text-green-600');
+                correctCount++;
+            } else {
+                markQ3b.innerText = "✗ Please expand your explanation. (Hint: explain why perpendicular forces do no work)";
+                markQ3b.classList.add('text-red-600');
+            }
+            markQ3b.classList.remove('hidden');
+
+            // Q4 - warehouse crate force: ~383.1 N
+            const q4Val = parseFloat(document.getElementById('input-task-4').value);
+            const markQ4 = document.getElementById('mark-q4');
+            markQ4.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            if (Math.abs(q4Val - 383.1) < 2 || Math.abs(q4Val - 383) < 2) {
+                markQ4.innerText = "✓ Correct";
+                markQ4.classList.add('text-green-600');
+                correctCount++;
+            } else {
+                markQ4.innerText = "✗ Incorrect (Hint: use F = W / (s · cos θ))";
+                markQ4.classList.add('text-red-600');
+            }
+            markQ4.classList.remove('hidden');
+
+            // Final report
+            const msg = document.getElementById('msg-workbook');
+            if (correctCount === 5) {
+                msg.textContent = "Spectacular work! You have completely solved every calculation challenge correctly!";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else {
+                msg.textContent = `You scored ${correctCount}/5 correct parts. Please review the solutions to find the correct methods.`;
+                msg.className = "mt-4 font-medium text-amber-600";
+            }
+        }
+
+        // Helper function to toggle solutions visibility
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+
+        // --- 5. MULTIPLE CHOICE QUIZ LOGIC ---
+        const answers = {
+            1: 'B',
+            2: 'C',
+            3: 'C',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === answers[qNum]) {
+                feedback.innerText = "Correct! Well done.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${answers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
